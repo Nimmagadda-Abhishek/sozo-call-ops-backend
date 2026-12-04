@@ -1,0 +1,46 @@
+diff --git a/app/profile.tsx b/app/profile.tsx
+index 12ef9ef..4b9ca1c 100644
+--- a/app/profile.tsx
++++ b/app/profile.tsx
+@@ -43,12 +43,9 @@ Notifications.setNotificationHandler({
+ });
+ 
+ const NOTIFICATION_CHANNEL = {
+-  id: 'default',
++  id: 'callops',
+   name: 'GlobXplore Notifications',
+-  description: 'Follow-up reminders and app alerts',
+   importance: Notifications.AndroidImportance.HIGH,
+-  vibrationPattern: [0, 250, 250, 250],
+-  lightColor: '#2563EB',
+ };
+ 
+ export default function ProfileScreen() {
+@@ -77,10 +74,7 @@ export default function ProfileScreen() {
+       NOTIFICATION_CHANNEL.id,
+       {
+         name: NOTIFICATION_CHANNEL.name,
+-        description: NOTIFICATION_CHANNEL.description,
+         importance: NOTIFICATION_CHANNEL.importance,
+-        vibrationPattern: NOTIFICATION_CHANNEL.vibrationPattern,
+-        lightColor: NOTIFICATION_CHANNEL.lightColor,
+       }
+     );
+   }, []);
+@@ -95,7 +89,6 @@ export default function ProfileScreen() {
+ 
+         setCallPerm(phoneGranted ? 'granted' : 'denied');
+         setCallLogPerm(callLogGranted ? 'granted' : 'denied');
+-        await ensureAndroidChannel();
+       } else {
+         setCallPerm('unsupported');
+         setCallLogPerm('unsupported');
+@@ -111,7 +104,7 @@ export default function ProfileScreen() {
+     } catch (error) {
+       console.error('Permission status check failed:', error);
+     }
+-  }, [ensureAndroidChannel]);
++  }, []);
+ 
+   useFocusEffect(
+     useCallback(() => {

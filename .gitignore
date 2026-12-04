@@ -1,0 +1,39 @@
+# Operating System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor and IDE Folders
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment Variables & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Dependencies & Packages
+node_modules/
+venv/
+.venv/
+vendor/
+
+# Build Outputs & Caches
+dist/
+build/
+out/
+.cache/
+__pycache__/
+*.pyc
+
+# Logs & Temporary Files
+*.log
+npm-debug.log*
+yarn-error.log*
+logs/
+tmp/
+temp/

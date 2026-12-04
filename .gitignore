@@ -15,6 +15,10 @@ desktop.ini
 .env.*.local
 *.pem
 *.key
+*firebase-adminsdk*.json
+service-account*.json
+serviceAccountKey.json
+/data/
 
 # Dependencies & Packages
 node_modules/
@@ -37,3 +41,9 @@ yarn-error.log*
 logs/
 tmp/
 temp/
+
+sozo-callops-firebase-adminsdk-fbsvc-37929f8fe3.json
+
+MONILE_INTEGRATION.md
+
+.env.example

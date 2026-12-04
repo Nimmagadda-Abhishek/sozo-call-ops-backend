@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: sozo-callops-backend
+    runtime: node
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: MOBILE_SIGNING_SECRET
+        generateValue: true

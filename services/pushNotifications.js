@@ -1,5 +1,5 @@
 const { randomUUID } = require('node:crypto');
-const { initializeApp, applicationDefault } = require('firebase-admin/app');
+const { initializeApp, applicationDefault, cert } = require('firebase-admin/app');
 const { getMessaging } = require('firebase-admin/messaging');
 const PushEvent = require('../models/pushEvent');
 const Lead = require('../models/lead');
@@ -68,10 +68,22 @@ async function deliver(messaging, event) {
 }
 
 function startPushNotifications() {
-    if (!process.env.GOOGLE_APPLICATION_CREDENTIALS && !process.env.FIREBASE_PROJECT_ID) return;
-    const messaging = getMessaging(initializeApp({
-        credential: applicationDefault(), projectId: process.env.FIREBASE_PROJECT_ID || undefined,
-    }, 'callops-push'));
+    const secret = process.env.FIREBASE_SERVICE_ACCOUNT_JSON?.trim();
+    if (!secret && !process.env.GOOGLE_APPLICATION_CREDENTIALS && !process.env.FIREBASE_PROJECT_ID) return;
+    let messaging;
+    try {
+        const account = secret ? JSON.parse(secret) : null;
+        if (secret && (account?.type !== 'service_account' || !account.project_id || !account.client_email || !account.private_key)) {
+            throw new Error('Expected a Firebase Admin service account');
+        }
+        messaging = getMessaging(initializeApp({
+            credential: account ? cert(account) : applicationDefault(),
+            projectId: account ? account.project_id : (process.env.FIREBASE_PROJECT_ID || undefined),
+        }, 'callops-push'));
+    } catch {
+        console.error('Firebase push could not initialize. Check the backend Firebase credentials.');
+        return;
+    }
     let running = false;
     async function drain() {
         if (running) return;

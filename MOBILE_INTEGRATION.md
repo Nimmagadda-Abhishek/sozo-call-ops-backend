@@ -6,14 +6,15 @@ Set the values below in backend/.env and restart the backend.
 
 | Setting | Value |
 | --- | --- |
-| GOOGLE_APPLICATION_CREDENTIALS | Absolute path to the Firebase Admin service account JSON on the server. |
+| FIREBASE_SERVICE_ACCOUNT_JSON | Complete Firebase Admin service account JSON as a private backend environment variable. Use this when the host does not accept file uploads. |
+| GOOGLE_APPLICATION_CREDENTIALS | Alternative absolute path to a backend-only Firebase Admin key file. |
 | FIREBASE_PROJECT_ID | Firebase project used by the Android app. |
 | MOBILE_API_PUBLIC_URL | Public HTTPS base ending in /api, for example https://moonlike-unpicked-evict.ngrok-free.dev/api if it routes to this CallOps backend. Required to return playable recording and attachment links. |
 | MOBILE_SIGNING_SECRET | Random secret of at least 32 characters. Required for password reset codes and expiring media links. |
 | MOBILE_WEB_ORIGIN | Exact Expo web origin, if calling the backend cross-origin. |
 | SMTP_* | Existing SMTP settings used for password reset OTPs. |
 
-Set EXPO_PUBLIC_API_BASE_URL in the Expo app to the public CallOps API base. The tunnel or reverse proxy must target CallOps, whose default local port is 4311. It should forward Authorization and the original API path.
+Set EXPO_PUBLIC_API_BASE_URL in the Expo app to the public CallOps API base. Point the tunnel or reverse proxy to CallOps on port 3000 and preserve the Authorization header and original API path. Use the public HTTPS URL on physical phones.
 
 ## Expo Android push registration
 

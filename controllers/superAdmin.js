@@ -98,7 +98,7 @@ async function health(req, res) {
             razorpay: checkoutConfig().issues.length === 0,
             webhook: Boolean(process.env.RAZORPAY_WEBHOOK_SECRET),
             smtp: Boolean(process.env.SMTP_HOST && process.env.SMTP_FROM),
-            firebase: Boolean(process.env.GOOGLE_APPLICATION_CREDENTIALS || process.env.FIREBASE_PROJECT_ID),
+            firebase: Boolean(process.env.FIREBASE_SERVICE_ACCOUNT_JSON || process.env.GOOGLE_APPLICATION_CREDENTIALS || process.env.FIREBASE_PROJECT_ID),
         },
     });
 }

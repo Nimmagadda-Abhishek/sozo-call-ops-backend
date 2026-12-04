@@ -10,14 +10,28 @@ const { startEmailNotifications } = require('./services/notifications');
 const { startPushNotifications } = require('./services/pushNotifications');
 
 const app = express();
-const port = Number(process.env.ONBOARDING_PORT || 4311);
+const port = Number(process.env.PORT || process.env.ONBOARDING_PORT || 3000);
+const host = process.env.NODE_ENV === 'production' || process.env.RENDER === 'true' || process.env.PORT
+    ? '0.0.0.0'
+    : '127.0.0.1';
+const frontend = path.join(__dirname, '..', 'frontend', 'dist');
 
+app.get('/api/health', (req, res) => res.sendStatus(200));
 app.use('/api/onboarding', onboardingRoutes);
 app.use('/api/payments', require('./routes/payment'));
 app.use('/api/owner', require('./routes/owner'));
 app.use('/api/super-admin', require('./routes/superAdmin'));
 app.use('/api/telecaller', require('./routes/telecaller'));
 app.use('/api', require('./routes/mobile'));
+app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));
+app.use(express.static(frontend));
+app.get(/.*/, (req, res, next) => {
+    if (!req.accepts('html') || path.extname(req.path)) return next();
+    res.sendFile(path.join(frontend, 'index.html'), (error) => {
+        if (error?.status === 404) return next();
+        if (error) next(error);
+    });
+});
 app.use((req, res) => {
     res.status(404).json({ error: 'Not found' });
 });
@@ -38,8 +52,8 @@ async function start() {
     const { issues } = checkoutConfig();
     if (issues.length) console.warn('Razorpay checkout unavailable in backend/.env or the environment:', issues.join(', '));
 
-    const server = app.listen(port, '127.0.0.1', () => {
-        console.log(`Onboarding API listening on http://127.0.0.1:${server.address().port}`);
+    const server = app.listen(port, host, () => {
+        console.log(`Onboarding API listening on http://${host === '127.0.0.1' ? 'localhost' : host}:${server.address().port}`);
     });
 }
 

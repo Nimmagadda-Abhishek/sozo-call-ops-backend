@@ -1,5 +1,4 @@
 const express = require('express');
-const cors = require('cors');
 const multer = require('multer');
 const auth = require('../controllers/mobileAuth');
 const leads = require('../controllers/mobileLeads');
@@ -19,9 +18,6 @@ function rateLimit(req, res, next) {
     next();
 }
 
-if (process.env.MOBILE_WEB_ORIGIN) {
-    router.use(cors({ origin: process.env.MOBILE_WEB_ORIGIN, allowedHeaders: ['Accept', 'Authorization', 'Content-Type', 'ngrok-skip-browser-warning'] }));
-}
 router.use((req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
 
 router.post('/auth/login', rateLimit, json, auth.login);

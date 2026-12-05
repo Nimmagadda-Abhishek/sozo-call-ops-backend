@@ -1,10 +1,12 @@
 const assert = require('node:assert/strict');
 const { after, test } = require('node:test');
 const express = require('express');
+const SuperAdmin = require('../models/superAdmin');
+const { passwordHash } = require('../config/password');
 
 process.env.NODE_ENV = 'production';
-process.env.SUPER_ADMIN_EMAIL = 'admin@example.test';
-process.env.SUPER_ADMIN_PASSWORD = 'a-test-password-that-is-long-enough';
+process.env.SUPER_ADMIN_EMAIL = '';
+process.env.SUPER_ADMIN_PASSWORD = '';
 
 const app = express();
 app.use('/api/super-admin', require('../routes/superAdmin'));
@@ -15,13 +17,27 @@ after(async () => {
     await new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
 });
 
-test('production login cookie works for subsequent admin requests', async () => {
+test('production login checks the database hash and issues a usable session cookie', async () => {
     await listening;
+    const storedHash = await passwordHash('a-test-password-that-is-long-enough');
+    SuperAdmin.findOne = (filter) => {
+        assert.deepEqual(filter, { email: 'admin@example.test' });
+        return {
+            select(selection) {
+                assert.equal(selection, '+passwordHash');
+                return this;
+            },
+            async lean() {
+                return { passwordHash: storedHash };
+            },
+        };
+    };
+
     const baseUrl = `http://127.0.0.1:${server.address().port}/api/super-admin`;
     const login = await fetch(`${baseUrl}/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: process.env.SUPER_ADMIN_EMAIL, password: process.env.SUPER_ADMIN_PASSWORD }),
+        body: JSON.stringify({ email: '  ADMIN@example.test ', password: 'a-test-password-that-is-long-enough' }),
     });
 
     assert.equal(login.status, 204);

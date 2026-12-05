@@ -17,6 +17,12 @@
      comma-separated list of any additional exact browser origins. Browser
      requests to the super-admin API must include credentials so its
      cross-site authentication cookie is sent.
+   - To create the platform administrator, run `npm run seed:super-admin` in an
+     environment connected to the production database, with
+     `SUPER_ADMIN_EMAIL` and `SUPER_ADMIN_PASSWORD` set. Use a dedicated
+     password between 16 and 128 characters. The script stores a password hash;
+     login reads the account from MongoDB. Remove both seed variables from the
+     runtime environment after seeding, and never commit them to the repository.
    - Set `FIREBASE_SERVICE_ACCOUNT_JSON` to the service account JSON if push
      notifications are enabled. Store the credential in Render, not in the
      repository or a deployed key file.

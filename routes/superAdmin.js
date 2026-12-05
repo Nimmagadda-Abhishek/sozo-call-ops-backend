@@ -1,6 +1,8 @@
-const { createHash, randomBytes, timingSafeEqual } = require('node:crypto');
+const { createHash, randomBytes } = require('node:crypto');
 const express = require('express');
 const { dashboard, records, health } = require('../controllers/superAdmin');
+const SuperAdmin = require('../models/superAdmin');
+const { matches } = require('../config/password');
 
 const { getProfile, saveProfile } = require('../controllers/invoiceProfile');
 const { invoice } = require('../controllers/subscription');
@@ -41,13 +43,7 @@ router.get('/invoice-profile', requireAdmin, getProfile);
 router.post('/invoice-profile', requireAdmin, express.json({ limit: '750kb' }), saveProfile);
 router.get('/invoices/:id', requireAdmin, invoice);
 router.use(express.json({ limit: '4kb' }));
-router.post('/login', (req, res) => {
-    const email = process.env.SUPER_ADMIN_EMAIL?.trim().toLowerCase();
-    const password = process.env.SUPER_ADMIN_PASSWORD;
-    if (!email || !password || password.length < 16 || password.length > 128) {
-        return res.status(503).json({ error: 'Platform administrator sign-in is not configured.' });
-    }
-
+router.post('/login', async (req, res) => {
     const now = Date.now();
     let attempt = attempts.get(req.ip);
     if (!attempt || attempt.expires <= now) {
@@ -59,10 +55,14 @@ router.post('/login', (req, res) => {
     const input = req.body ?? {};
     if (typeof input.email !== 'string' || input.email.length > 254 ||
         typeof input.password !== 'string' || input.password.length > 128 ||
-        input.email.trim().toLowerCase() !== email ||
-        !timingSafeEqual(digest(input.password), digest(password))) {
+        input.password.length < 16) {
         return res.status(401).json({ error: 'Invalid administrator credentials.' });
     }
+    const admin = await SuperAdmin.findOne({ email: input.email.trim().toLowerCase() }).select('+passwordHash').lean();
+    if (!admin || !await matches(input.password, admin.passwordHash)) {
+        return res.status(401).json({ error: 'Invalid administrator credentials.' });
+    }
+
     attempts.delete(req.ip);
     // A new login replaces the single platform administrator session.
     sessions.clear();

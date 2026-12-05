@@ -7,6 +7,7 @@
   "scripts": {
     "test": "node --test",
     "start": "node onboarding.js",
+    "seed:super-admin": "node scripts/seedSuperAdmin.js",
     "check:payments": "node config/razorpay.js",
     "check:email": "node config/mailer.js",
     "dev": "nodemon --ignore data/ onboarding.js"

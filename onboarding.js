@@ -44,6 +44,7 @@ async function start() {
     }
     await connectDB();
     await Onboarding.createIndexes();
+    await require('./models/superAdmin').createIndexes();
     await require('./models/telecaller').createIndexes();
     await require('./models/lead').createIndexes();
     await require('./models/emailNotification').createIndexes();

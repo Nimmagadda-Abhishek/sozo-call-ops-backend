@@ -12,12 +12,16 @@
    to allow connections from the Render service.
 4. Add any optional integration variables needed by your deployment from
    `.env.example` in Render's environment settings. In particular:
-   - The API allows browser requests from any origin without credentialed
-     cookies. Use bearer-token authentication for cross-origin browser clients.
+   - The CORS allowlist includes `https://soz-callops.vercel.app` and supports
+     credentialed requests from listed origins. Set `CORS_ORIGINS` to a
+     comma-separated list of any additional exact browser origins.
    - Set `FIREBASE_SERVICE_ACCOUNT_JSON` to the service account JSON if push
      notifications are enabled. Store the credential in Render, not in the
      repository or a deployed key file.
    - Set the Razorpay and SMTP variables to enable payments and email.
+   - Set `MOBILE_WEB_ORIGIN` to the exact Expo web origin if it differs from
+     the origins in `CORS_ORIGINS`. Native Android/iOS apps do not use browser
+     CORS.
    - Set `MOBILE_API_PUBLIC_URL` to `https://<your-service>.onrender.com/api`
      to enable signed mobile media URLs. The Blueprint generates
      `MOBILE_SIGNING_SECRET`; if configuring the service manually, set it to a

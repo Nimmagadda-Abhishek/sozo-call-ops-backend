@@ -8,6 +8,8 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
+      - key: CORS_ORIGINS
+        value: https://soz-callops.vercel.app
       - key: MONGODB_URI
         sync: false
       - key: MOBILE_SIGNING_SECRET

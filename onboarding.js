@@ -8,6 +8,7 @@ const onboardingRoutes = require('./routes/onboarding');
 const { checkoutConfig } = require('./config/razorpay');
 const { startEmailNotifications } = require('./services/notifications');
 const { startPushNotifications } = require('./services/pushNotifications');
+const cors = require('./middleware/cors');
 
 const app = express();
 const port = Number(process.env.PORT || process.env.ONBOARDING_PORT || 3000);
@@ -16,6 +17,7 @@ const host = process.env.NODE_ENV === 'production' || process.env.RENDER === 'tr
     : '127.0.0.1';
 const frontend = path.join(__dirname, '..', 'frontend', 'dist');
 
+app.use(cors);
 app.get('/api/health', (req, res) => res.sendStatus(200));
 app.use('/api/onboarding', onboardingRoutes);
 app.use('/api/payments', require('./routes/payment'));

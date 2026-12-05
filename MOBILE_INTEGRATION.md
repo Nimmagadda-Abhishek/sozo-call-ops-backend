@@ -11,10 +11,11 @@ Set the values below in backend/.env and restart the backend.
 | FIREBASE_PROJECT_ID | Firebase project used by the Android app. |
 | MOBILE_API_PUBLIC_URL | Public HTTPS base ending in /api, for example https://moonlike-unpicked-evict.ngrok-free.dev/api if it routes to this CallOps backend. Required to return playable recording and attachment links. |
 | MOBILE_SIGNING_SECRET | Random secret of at least 32 characters. Required for password reset codes and expiring media links. |
-| MOBILE_WEB_ORIGIN | Exact Expo web origin, if calling the backend cross-origin. |
 | SMTP_* | Existing SMTP settings used for password reset OTPs. |
 
 Set EXPO_PUBLIC_API_BASE_URL in the Expo app to the public CallOps API base. Point the tunnel or reverse proxy to CallOps on port 3000 and preserve the Authorization header and original API path. Use the public HTTPS URL on physical phones.
+
+The API allows browser requests from any origin without credentialed cookies. Native Android/iOS apps are not subject to browser CORS restrictions; browser clients should use bearer-token authentication rather than cross-origin cookies.
 
 ## Expo Android push registration
 

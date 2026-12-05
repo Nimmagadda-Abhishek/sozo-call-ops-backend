@@ -5,7 +5,7 @@
   "type": "commonjs",
   "main": "onboarding.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test",
     "start": "node onboarding.js",
     "check:payments": "node config/razorpay.js",
     "check:email": "node config/mailer.js",

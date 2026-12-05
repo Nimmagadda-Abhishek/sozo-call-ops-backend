@@ -12,6 +12,8 @@
    to allow connections from the Render service.
 4. Add any optional integration variables needed by your deployment from
    `.env.example` in Render's environment settings. In particular:
+   - The API allows browser requests from any origin without credentialed
+     cookies. Use bearer-token authentication for cross-origin browser clients.
    - Set `FIREBASE_SERVICE_ACCOUNT_JSON` to the service account JSON if push
      notifications are enabled. Store the credential in Render, not in the
      repository or a deployed key file.
@@ -20,7 +22,6 @@
      to enable signed mobile media URLs. The Blueprint generates
      `MOBILE_SIGNING_SECRET`; if configuring the service manually, set it to a
      random secret of at least 32 characters. Keep it stable after deployment.
-   - Set `MOBILE_WEB_ORIGIN` if the mobile web client needs cross-origin access.
 5. Deploy and verify `https://<your-service>.onrender.com/api/health` returns
    HTTP 200.
 

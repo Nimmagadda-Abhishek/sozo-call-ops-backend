@@ -14,7 +14,9 @@
    `.env.example` in Render's environment settings. In particular:
    - The CORS allowlist includes `https://soz-callops.vercel.app` and supports
      credentialed requests from listed origins. Set `CORS_ORIGINS` to a
-     comma-separated list of any additional exact browser origins.
+     comma-separated list of any additional exact browser origins. Browser
+     requests to the super-admin API must include credentials so its
+     cross-site authentication cookie is sent.
    - Set `FIREBASE_SERVICE_ACCOUNT_JSON` to the service account JSON if push
      notifications are enabled. Store the credential in Render, not in the
      repository or a deployed key file.

@@ -9,7 +9,8 @@ const sessions = new Map();
 const lifetime = 60 * 60 * 1000;
 const attempts = new Map();
 const cookieName = 'callops_platform';
-const cookie = { path: '/api/super-admin', httpOnly: true, sameSite: 'strict', secure: process.env.NODE_ENV === 'production' };
+const production = process.env.NODE_ENV === 'production';
+const cookie = { path: '/api/super-admin', httpOnly: true, sameSite: production ? 'none' : 'strict', secure: production };
 const digest = (input) => createHash('sha256').update(input).digest();
 const cleanup = setInterval(() => {
     const now = Date.now();
